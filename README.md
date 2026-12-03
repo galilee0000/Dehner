@@ -40,6 +40,9 @@ chat("Summarise this", model="deepseek/deepseek-v4.1-flash", temperature=0.2)
 ## Tests
 
 ```sh
-uv run pytest                 # unit tests, no network
-RUN_LIVE_TESTS=1 uv run pytest tests/test_live.py   # live smoke test
+uv run pytest                   # unit tests; live smoke test runs when the key is set
+uv run pytest -m "not live"     # skip the live call
 ```
+
+The live test is skipped when `TRUSTEDROUTER_API_KEY` is absent, so the suite still
+passes without credentials.
